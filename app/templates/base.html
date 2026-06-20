@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Deepfake Detector{% endblock %}</title>
+    
+    <!-- Meta Tags for SEO -->
+    <meta name="description" content="An educational interactive platform showcasing deepfake detection and media authenticity analysis using pre-trained convolutional models.">
+    <meta name="author" content="Antigravity Deepfake Detector">
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-9ndCyUaIbzAi2FUVXJi0CjmCapSmO7SnpJef0486qhLnuZ2cdeRhO02iuK6FUUVM" crossorigin="anonymous">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Custom Style Sheet -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}?v=1.0.2">
+</head>
+<body>
+    
+    <!-- Navigation Bar -->
+    <nav class="navbar navbar-expand-lg navbar-light navbar-glass sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="{{ url_for('main.home') }}">
+                <i class="fa-solid fa-shield-halved text-primary me-2"></i><span class="brand-glow">Deepfake Detector</span>
+            </a>
+            <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <i class="fa-solid fa-bars text-dark"></i>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a id="nav-home" class="nav-link {% if active_page == 'main.home' %}active{% endif %}" href="{{ url_for('main.home') }}">
+                            <i class="fa-solid fa-house me-1"></i>Home
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a id="nav-upload" class="nav-link {% if active_page == 'main.upload' %}active{% endif %}" href="{{ url_for('main.upload') }}">
+                            <i class="fa-solid fa-cloud-arrow-up me-1"></i>Upload Analyzer
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a id="nav-demo" class="nav-link {% if active_page == 'main.demo' %}active{% endif %}" href="{{ url_for('main.demo') }}">
+                            <i class="fa-solid fa-wand-magic-sparkles me-1"></i>Demo Gallery
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+    
+    <!-- Main Content Container -->
+    <main class="container my-5 flex-grow-1">
+        <!-- Flash Alert Messages -->
+        {% with messages = get_flashed_messages() %}
+            {% if messages %}
+                <div class="row justify-content-center mb-4">
+                    <div class="col-md-8">
+                        {% for message in messages %}
+                            <div class="alert alert-danger alert-dismissible fade show glass-card bg-light border-danger text-dark py-3 px-4" role="alert">
+                                <i class="fa-solid fa-triangle-exclamation text-danger me-2"></i>
+                                <span>{{ message }}</span>
+                                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                            </div>
+                        {% endfor %}
+                    </div>
+                </div>
+            {% endif %}
+        {% endwith %}
+        
+        {% block content %}{% endblock %}
+    </main>
+    
+    <!-- Footer -->
+    <footer class="text-center">
+        <div class="container">
+            <p class="mb-2"><i class="fa-solid fa-shield-halved text-primary me-2"></i><strong>Deepfake Detector</strong> - Educational Deepfake Identification System</p>
+            <p class="small text-muted mb-0">Powered by Flask, OpenCV & PyTorch. For academic demonstration and educational testing only.</p>
+            <p class="small text-dimmed mt-1">&copy; 2026 Deepfake Detector. All rights reserved.</p>
+        </div>
+    </footer>
+    
+    <!-- Bootstrap 5 Bundle JS with Popper -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js" integrity="sha384-geWF76RCwLtnZ8qwWowPQNguL3RmwHVBC9FhGdlKrxdiJJigb/j/68SIy3Te4Bkz" crossorigin="anonymous"></script>
+    
+    <!-- Client Controller JS -->
+    <script src="{{ url_for('static', filename='js/script.js') }}?v=1.0.2"></script>
+    {% block scripts %}{% endblock %}
+</body>
+</html>

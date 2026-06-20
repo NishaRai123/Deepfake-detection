@@ -1,0 +1,12 @@
+Flask>=3.0.0
+Werkzeug>=3.0.0
+numpy>=1.20.0
+opencv-python-headless>=4.5.0
+Pillow>=8.0.0
+# torch>=2.0.0          # Commented out for lightweight cloud hosting (Render free tier)
+# torchvision>=0.15.0   # Commented out for lightweight cloud hosting (Render free tier)
+# tensorflow>=2.12.0  # Optional: for Keras model support
+# moviepy>=1.0.3      # Optional: if using moviepy for audio/video composites
+pytest>=7.0.0
+gunicorn>=21.2.0
+

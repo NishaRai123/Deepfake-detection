@@ -1,0 +1,82 @@
+{% extends 'base.html' %}
+
+{% block title %}Upload - Deepfake Detector{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        
+        <div class="text-center mb-5">
+            <h2 class="font-heading display-6">Media Authenticity Analyzer</h2>
+            <p class="text-muted">Upload an image or video to extract facial components and inspect digital characteristics for artificial manipulation.</p>
+        </div>
+        
+        <div class="glass-card p-4 p-md-5">
+            <form id="upload-form" action="{{ url_for('main.upload') }}" method="POST" enctype="multipart/form-data">
+                
+                <!-- Drag and Drop Area -->
+                <div id="dropzone" class="dropzone-area mb-4">
+                    <input type="file" id="file-input" name="file" class="d-none" accept=".jpg,.jpeg,.png,.mp4">
+                    <div class="upload-icon">
+                        <i class="fa-solid fa-cloud-arrow-up"></i>
+                    </div>
+                    <h5 class="font-heading mb-2">Drag and drop your media here</h5>
+                    <p class="text-muted mb-0">or click to browse local files</p>
+                    <div class="mt-3 text-dimmed small">
+                        Supports <strong class="text-muted">JPG, PNG</strong> or <strong class="text-muted">MP4</strong> formats (Max 50MB)
+                    </div>
+                </div>
+                
+                <!-- Selected File Info (Initially hidden) -->
+                <div id="file-info" class="d-none mb-4 p-3 glass-card border-glass" style="background: var(--bg-light);">
+                    <div class="d-flex align-items-center justify-content-between">
+                        <div class="d-flex align-items-center">
+                            <i class="fa-solid fa-file-lines fa-2xl text-primary me-3"></i>
+                            <div>
+                                <h6 id="file-name" class="mb-1 font-heading text-truncate" style="max-width: 250px;">filename.jpg</h6>
+                                <span id="file-size" class="text-muted small">0.00 MB</span>
+                            </div>
+                        </div>
+                        <span class="badge bg-primary bg-opacity-10 text-primary px-3 py-2 border border-primary border-opacity-30 rounded-3">
+                            <i class="fa-solid fa-circle-check me-1"></i>Ready to Scan
+                        </span>
+                    </div>
+                </div>
+                
+                <!-- Submit Action Button -->
+                <div class="text-center">
+                    <button type="submit" id="analyze-btn" class="btn btn-premium w-100 py-3" disabled>
+                        <i class="fa-solid fa-shield-halved me-2"></i>Analyze Media
+                    </button>
+                </div>
+                
+            </form>
+        </div>
+        
+    </div>
+</div>
+
+<!-- Processing Full-Screen Modal Overlay (Light Mode) -->
+<div id="processing-overlay" class="d-none position-fixed top-0 start-0 w-100 h-100 bg-white bg-opacity-95 d-flex flex-column align-items-center justify-content-center" style="z-index: 2000;">
+    <div class="text-center p-4" style="max-width: 500px;">
+        <!-- Pulsing Scanner Visual -->
+        <div class="position-relative d-inline-block mb-4">
+            <div class="spinner-grow text-primary" role="status" style="width: 5rem; height: 5rem; animation-duration: 1.2s;">
+                <span class="visually-hidden">Loading...</span>
+            </div>
+            <i class="fa-solid fa-shield-halved text-primary position-absolute top-50 start-50 translate-middle fa-2xl"></i>
+        </div>
+        
+        <h4 class="font-heading text-dark mb-2 text-uppercase tracking-wider">Analyzing Integrity</h4>
+        <p class="text-muted small mb-4">Our model is parsing pixel matrices and structural frequencies.</p>
+        
+        <!-- Live status steps -->
+        <div class="glass-card border-glass py-3 px-4 text-start shadow-sm" style="background: var(--bg-light);">
+            <div class="d-flex align-items-center">
+                <i class="fa-solid fa-microscope text-primary fa-spin me-3"></i>
+                <span id="processing-steps" class="font-heading text-dark small">Initializing framework...</span>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

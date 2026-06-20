@@ -1,0 +1,24 @@
+# Flask instance folder
+instance/
+
+# Uploaded files
+app/static/uploads/*
+!app/static/uploads/.gitkeep
+
+# Models directory weights
+models/xception_deepfake_model.h5
+models/xception_deepfake_model.keras
+
+# Python caches
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache/
+.venv/
+venv/
+ENV/
+
+# OS files
+.DS_Store
+Thumbs.db

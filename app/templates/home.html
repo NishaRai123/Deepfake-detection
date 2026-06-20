@@ -1,0 +1,123 @@
+{% extends 'base.html' %}
+
+{% block title %}Home - Deepfake Detector{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<div class="row align-items-center justify-content-between mb-5 py-4">
+    <div class="col-lg-6 mb-4 mb-lg-0">
+        <h1 class="display-4 font-heading mb-3" style="line-height: 1.2;">
+            Verify Media <br>
+            <span class="brand-glow">Authenticity</span> in Real-Time
+        </h1>
+        <p class="lead text-muted mb-4">
+            Upload images or videos and leverage pretrained convolutional models alongside frequency-domain analysis to expose AI-generated forgeries, face swaps, and synthetic media.
+        </p>
+        <div class="d-flex gap-3">
+            <a href="{{ url_for('main.upload') }}" class="btn btn-premium px-4 py-3">
+                <i class="fa-solid fa-upload me-2"></i>Start Analysis
+            </a>
+            <a href="{{ url_for('main.demo') }}" class="btn btn-clean-outline px-4 py-3">
+                <i class="fa-solid fa-images me-2"></i>Browse Demo Gallery
+            </a>
+        </div>
+    </div>
+    <div class="col-lg-5 text-center">
+        <!-- Interactive visual placeholder or animation -->
+        <div class="glass-card p-4 d-inline-block position-relative" style="max-width: 380px;">
+            <div class="scanning-container active">
+                <div class="scanning-bar" style="display: block; animation: scan 3s linear infinite;"></div>
+                <div class="scanning-overlay" style="opacity: 1;"></div>
+                <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=400&auto=format&fit=crop" 
+                     class="img-fluid rounded-3" alt="Facial analysis visualization">
+            </div>
+            <div class="d-flex justify-content-between align-items-center mt-3 text-start">
+                <div>
+                    <h6 class="mb-0 font-heading small">Scan Status: Processing</h6>
+                    <span class="text-muted small" style="font-size: 0.75rem;">Mapping biometric nodes...</span>
+                </div>
+                <span class="badge-result badge-real text-uppercase font-heading" style="font-size: 0.75rem; padding: 0.3rem 0.8rem;">98.2% REAL</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- What are Deepfakes Section -->
+<div class="row mb-5">
+    <div class="col-12 text-center mb-4">
+        <h2 class="font-heading display-6">Exposing the Illusion</h2>
+        <p class="text-muted col-md-8 mx-auto">Deepfakes use Generative Adversarial Networks (GANs) and autoencoders to replace a person's likeness in an image or video. Understanding detection begins with examining how AI alters media pixels.</p>
+    </div>
+    
+    <div class="col-md-4 mb-4">
+        <div class="glass-card p-4 h-100">
+            <div class="d-flex align-items-center mb-3">
+                <div class="bg-primary bg-opacity-10 p-3 rounded-3 text-primary me-3">
+                    <i class="fa-solid fa-chart-line fa-xl"></i>
+                </div>
+                <h4 class="mb-0 font-heading">Generative Models</h4>
+            </div>
+            <p class="text-muted small">
+                GANs consist of a generator creating fake samples and a discriminator training to classify them. Over time, the generator creates hyper-realistic faces that trick human eyes but leave structural traces in pixel distributions.
+            </p>
+        </div>
+    </div>
+    
+    <div class="col-md-4 mb-4">
+        <div class="glass-card p-4 h-100">
+            <div class="d-flex align-items-center mb-3">
+                <div class="bg-primary bg-opacity-10 p-3 rounded-3 text-primary me-3">
+                    <i class="fa-solid fa-scissors fa-xl"></i>
+                </div>
+                <h4 class="mb-0 font-heading">Boundary Splicing</h4>
+            </div>
+            <p class="text-muted small">
+                Face swapping typically projects an AI-generated face mask onto an existing head. This boundary region creates local mismatches in noise density, JPEG compression grids, and edge sharpness.
+            </p>
+        </div>
+    </div>
+    
+    <div class="col-md-4 mb-4">
+        <div class="glass-card p-4 h-100">
+            <div class="d-flex align-items-center mb-3">
+                <div class="bg-success bg-opacity-10 p-3 rounded-3 text-success me-3">
+                    <i class="fa-solid fa-bezier-curve fa-xl"></i>
+                </div>
+                <h4 class="mb-0 font-heading">Temporal Jitter</h4>
+            </div>
+            <p class="text-muted small">
+                In deepfake videos, individual frames are generated independently. This can cause subtle variations (e.g. eye blinking anomalies, texture flickering, lip alignment jitters) between consecutive video frames.
+            </p>
+        </div>
+    </div>
+</div>
+
+<!-- Detection Metrics Details -->
+<div class="row py-4 mb-4 glass-card bg-opacity-40 p-4 mx-1">
+    <div class="col-12 mb-4">
+        <h3 class="font-heading text-center text-md-start">How Deepfake Detector Detects Forgery</h3>
+        <p class="text-muted">Our application runs multiple analytical diagnostics to determine authenticity:</p>
+    </div>
+    
+    <div class="col-lg-4 mb-3 mb-lg-0 border-end border-glass">
+        <div class="p-3">
+            <h5 class="text-dark font-heading"><i class="fa-solid fa-wave-square me-2 text-muted"></i>DFT Frequency Scan</h5>
+            <p class="small text-muted mb-0">Analyzes the 2D Discrete Fourier Transform of face regions. GAN generators leave specific periodic high-frequency patterns ("grid fingerprints") which show up as anomalous peaks in the radial spectrum.</p>
+        </div>
+    </div>
+    
+    <div class="col-lg-4 mb-3 mb-lg-0 border-end border-glass">
+        <div class="p-3">
+            <h5 class="text-dark font-heading"><i class="fa-solid fa-eye me-2 text-muted"></i>Laplacian Blur Check</h5>
+            <p class="small text-muted mb-0">Computes the edge sharpness profile across the face border vs background using second-order gradients. A blurred face inside a sharp frame points to blending and resizing artifacts.</p>
+        </div>
+    </div>
+    
+    <div class="col-lg-4">
+        <div class="p-3">
+            <h5 class="text-dark font-heading"><i class="fa-solid fa-ellipsis-vertical me-2 text-muted"></i>Noise Inconsistency</h5>
+            <p class="small text-muted mb-0">Evaluates pixel noise distributions. AI face generators smooth skin textures, removing high-frequency sensor noise. Splicing also introduces local JPEG compression block offsets.</p>
+        </div>
+    </div>
+</div>
+{% endblock %}
